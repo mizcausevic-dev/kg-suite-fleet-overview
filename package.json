@@ -1,0 +1,59 @@
+{
+  "name": "kg-suite-fleet-overview",
+  "version": "0.1.0",
+  "description": "Composition capstone for the Kinetic Gain Suite — walks a mixed-protocol directory, routes every doc via kg-protocol-detect, groups by (protocol, spec_version), and emits a single unified one-page overview report (counts, version diversity, per-doc id/name preview, missing-core-protocol callouts, low-confidence routings, unrouted files). Cross-protocol primitive #5.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "author": "mizcausevic-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mizcausevic-dev/kg-suite-fleet-overview"
+  },
+  "keywords": [
+    "kinetic-gain-suite",
+    "protocol-detect",
+    "fleet-overview",
+    "composition",
+    "governance",
+    "ai-governance",
+    "typescript"
+  ],
+  "bin": {
+    "kg-suite-fleet-overview": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "demo": "tsx src/cli.ts fixtures/mixed --format markdown",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
